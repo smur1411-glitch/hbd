@@ -1,0 +1,5 @@
+Letakkan file musik pilihanmu di folder ini dengan nama:
+
+ulang-tahun.mp3
+
+Website akan memutarnya setelah tombol kejutan dibuka.

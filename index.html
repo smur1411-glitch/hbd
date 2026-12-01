@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sebuah kejutan ulang tahun kecil yang penuh cerita, foto, dan wishlist."
+    />
+    <meta name="theme-color" content="#fff8fb" />
+    <title>Untuk Kamu, Dengan Sayang</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="Kembali ke halaman utama">
+          <span class="brand-mark" aria-hidden="true">♡</span>
+          <span>untuk kamu</span>
+        </a>
+        <p class="header-slide-title" id="headerSlideTitle">Hari spesialmu</p>
+        <button class="music-toggle" id="musicToggle" type="button" aria-label="Putar musik">
+          <span aria-hidden="true">♫</span>
+          <span id="musicLabel">Musik</span>
+        </button>
+      </header>
+
+      <main>
+        <div class="slide-viewport">
+          <div class="slide-track" id="slideTrack">
+        <section class="hero section-wrap slide" id="home" data-title="Hari spesialmu" data-slide="0" aria-label="Pembuka">
+          <div class="slide-ornaments" aria-hidden="true"><span>✦</span><span>♡</span><span>✿</span></div>
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="sparkle">✦</span> hari ini, dunia merayakan kamu</p>
+            <h1>Selamat ulang tahun,<br /><span>sayang.</span></h1>
+            <p class="hero-description">
+              Ada sedikit kejutan, banyak cerita, dan satu orang yang sayang banget sama kamu.
+            </p>
+            <button class="button button-primary" id="startStory" type="button">
+              Mulai cerita <span aria-hidden="true">→</span>
+            </button>
+            <p class="hero-note">Psst... nyalakan suara untuk pengalaman yang lebih manis.</p>
+          </div>
+          <div class="hero-art" aria-label="Ilustrasi kue ulang tahun dan bunga">
+            <div class="sun-disc"></div>
+            <span class="art-spark art-spark-one">✦</span>
+            <span class="art-spark art-spark-two">✧</span>
+            <span class="art-heart">♡</span>
+            <div class="cake">
+              <div class="candle"><i></i></div>
+              <div class="cake-top"></div>
+              <div class="cake-layer layer-top"></div>
+              <div class="cake-layer layer-bottom"></div>
+              <div class="cake-plate"></div>
+            </div>
+            <div class="flower flower-left"><i></i></div>
+            <div class="flower flower-right"><i></i></div>
+            <div class="art-caption">hari spesialmu</div>
+          </div>
+        </section>
+
+        <section class="story-section section-wrap slide" id="cerita" data-title="Cerita kita" data-slide="1" aria-label="Cerita kita">
+          <div class="slide-ornaments" aria-hidden="true"><span>♡</span><span>✧</span><span>✿</span></div>
+          <div class="section-heading">
+            <p class="eyebrow">album kecil kita</p>
+            <h2>Cerita yang selalu<br /><span>ingin kuulang.</span></h2>
+            <p>Hal-hal sederhana sering jadi kenangan paling besar.</p>
+          </div>
+          <div class="story-grid">
+            <article class="story-card story-card-pink">
+              <span class="story-number">01</span>
+              <span class="story-doodle" aria-hidden="true">♡</span>
+              <p class="card-kicker">awal yang manis</p>
+              <h3>Semuanya berawal dari sini</h3>
+              <p>Ganti bagian ini dengan cerita bagaimana kalian pertama kali bertemu.</p>
+              <span class="tape tape-pink" aria-hidden="true"></span>
+            </article>
+            <article class="story-card story-card-yellow">
+              <span class="story-number">02</span>
+              <span class="story-doodle" aria-hidden="true">✿</span>
+              <p class="card-kicker">momen favorit</p>
+              <h3>Hal kecil yang jadi istimewa</h3>
+              <p>Tulis satu kenangan lucu atau sederhana yang selalu bikin kamu tersenyum.</p>
+              <span class="tape tape-yellow" aria-hidden="true"></span>
+            </article>
+            <article class="story-card story-card-white">
+              <span class="story-number">03</span>
+              <span class="story-doodle" aria-hidden="true">✧</span>
+              <p class="card-kicker">masih banyak nanti</p>
+              <h3>Bab favoritku belum selesai</h3>
+              <p>Karena masih banyak tempat, cerita, dan tawa yang ingin kita bagi.</p>
+              <span class="tape tape-white" aria-hidden="true"></span>
+            </article>
+          </div>
+        </section>
+
+        <section class="scrapbook-section section-wrap slide" id="scrapbook" data-title="Scrapbook kita" data-slide="2" aria-label="Scrapbook">
+          <div class="slide-ornaments" aria-hidden="true"><span>✦</span><span>✿</span><span>♡</span></div>
+          <div class="section-heading scrapbook-heading">
+            <p class="eyebrow">delapan momen untuk disimpan</p>
+            <h2>Scrapbook <span>kita.</span></h2>
+            <p>Empat foto kamu, empat foto kita. Pilih satu bingkai untuk mulai mengisi album.</p>
+          </div>
+          <div class="scrapbook-layout">
+            <div class="photo-studio">
+              <div class="studio-topline">
+                <span class="studio-label">TANTANGAN FOTO</span>
+                <span class="studio-counter" id="photoCount">0 dari 8</span>
+              </div>
+              <div class="pose-card">
+                <p class="card-kicker" id="poseCategory">FOTO KAMU · 1 DARI 4</p>
+                <h3 id="poseText">Senyum paling lebar</h3>
+                <p class="pose-hint" id="poseHint">Satu foto manis khusus untuk kamu.</p>
+              </div>
+              <div class="camera-stage" id="cameraStage">
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                  <span class="camera-illustration" aria-hidden="true">◎</span>
+                  <p>Kamera siap menangkap<br />senyum manismu.</p>
+                </div>
+                <video id="cameraVideo" autoplay playsinline muted hidden></video>
+                <canvas id="photoCanvas" hidden></canvas>
+                <div class="camera-flash" id="cameraFlash"></div>
+              </div>
+              <label class="field-label" for="photoCaption">Catatan kecil (opsional)</label>
+              <input class="text-input" id="photoCaption" maxlength="80" placeholder="contoh: ulang tahun paling gemas!" />
+              <div class="studio-actions">
+                <button class="button button-outline" id="startCamera" type="button">Nyalakan kamera</button>
+                <button class="button button-yellow" id="takePhoto" type="button" disabled>Ambil foto</button>
+                <label class="button button-quiet upload-button" for="photoUpload">Pilih foto</label>
+                <input id="photoUpload" type="file" accept="image/*" hidden />
+              </div>
+              <p class="privacy-note">Foto hanya tersimpan di browser ini.</p>
+            </div>
+            <div class="album-panel">
+              <div class="album-title-row">
+                <div>
+                  <p class="card-kicker">ALBUM KENANGAN</p>
+                  <h3>8 momen kita</h3>
+                </div>
+                <span class="album-flower" aria-hidden="true">♡</span>
+              </div>
+              <div class="album-group-heading"><span>01 — 04</span><span>kamu sendiri</span></div>
+              <div class="album-grid" id="soloAlbum"></div>
+              <div class="album-group-heading couple-heading"><span>05 — 08</span><span>kita berdua</span></div>
+              <div class="album-grid" id="coupleAlbum"></div>
+              <div class="album-empty-message" id="emptyAlbum">
+                Pilih salah satu bingkai untuk memulai.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="little-love-section section-wrap slide" id="sayang" data-title="Alasan aku sayang kamu" data-slide="3" aria-label="Alasan aku sayang kamu">
+          <div class="slide-ornaments" aria-hidden="true"><span>♡</span><span>✧</span><span>✦</span></div>
+          <div class="love-card">
+            <div class="love-card-copy">
+              <p class="eyebrow">ada satu hal yang ingin kubilang</p>
+              <h2>Alasan aku<br />sayang kamu <span>♡</span></h2>
+              <p id="reasonText" aria-live="polite" hidden></p>
+              <button class="button button-primary" id="reasonButton" type="button">Buka kejutan <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="reason-visual" id="reasonVisual" aria-hidden="true">
+              <span class="reason-orbit"></span>
+              <span class="reason-heart">♡</span>
+              <span class="reason-caption">untukmu</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="wishlist-section section-wrap slide" id="wishlist" data-title="Wishlist kamu" data-slide="4" aria-label="Wishlist">
+          <div class="slide-ornaments" aria-hidden="true"><span>✿</span><span>♡</span><span>✦</span></div>
+          <div class="section-heading">
+            <p class="eyebrow">biar peri hadiah tahu</p>
+            <h2>Wishlist <span>kamu.</span></h2>
+            <p>Tulis apa yang lagi kamu penginkan. Aku simpan baik-baik, janji! 💛</p>
+          </div>
+          <div class="wishlist-card">
+            <div class="wishlist-intro">
+              <div class="wishlist-sticker" aria-hidden="true">🎁</div>
+              <h3>Daftar keinginan manis</h3>
+              <p>Barang, pengalaman, atau hal kecil yang bikin kamu bahagia—semuanya boleh.</p>
+              <div class="wishlist-tip"><span aria-hidden="true">✦</span> Wish ini akan tersimpan di buku rahasia kita.</div>
+            </div>
+            <div class="wishlist-content">
+              <div class="wishlist-dashboard">
+                <div class="auth-copy">
+                  <h3>Tulis wish-mu di sini</h3>
+                  <p>Isi daftar keinginanmu, nanti aku cek di Supabase dan catat baik-baik.</p>
+                </div>
+                <form id="wishlistForm" class="wishlist-form">
+                  <label class="field-label" for="wishItem">Apa yang kamu inginkan?</label>
+                  <input class="text-input" id="wishItem" maxlength="120" placeholder="contoh: piknik berdua di taman" required />
+                  <div class="wish-form-grid">
+                    <div>
+                      <label class="field-label" for="wishPriority">Seberapa pengin?</label>
+                      <select class="text-input" id="wishPriority">
+                        <option value="pengen-banget">Pengen banget ✨</option>
+                        <option value="boleh-kapan-kapan">Boleh kapan-kapan 🌷</option>
+                        <option value="rahasia-dulu">Rahasia dulu 🤫</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="wishLink">Link / referensi (opsional)</label>
+                      <input class="text-input" id="wishLink" type="url" maxlength="500" placeholder="https://..." />
+                    </div>
+                  </div>
+                  <label class="field-label" for="wishNote">Catatan (opsional)</label>
+                  <textarea class="text-input wish-note-input" id="wishNote" maxlength="500" placeholder="Warna, ukuran, alasan pengin, atau petunjuk rahasia..."></textarea>
+                  <button class="button button-yellow" id="wishSubmit" type="submit">Simpan wish <span aria-hidden="true">♡</span></button>
+                </form>
+                <p class="form-message" id="wishMessage" aria-live="polite"></p>
+                <p class="setup-notice" id="supabaseNotice" hidden>Wishlist belum terhubung. Tambahkan konfigurasi Supabase sesuai panduan README untuk mengaktifkannya.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="finale-section section-wrap slide" id="surat" data-title="Surat dariku" data-slide="5" aria-label="Surat untukmu">
+          <div class="slide-ornaments" aria-hidden="true"><span>✦</span><span>♡</span><span>✿</span></div>
+          <div class="letter-paper">
+            <p class="eyebrow">sebelum kejutan ini selesai</p>
+            <h2>Surat kecil <span>dariku.</span></h2>
+            <button class="button button-primary" id="openLetter" type="button">Buka suratku <span aria-hidden="true">♡</span></button>
+            <div class="letter-body" id="letterBody" hidden>
+              <p class="letter-greeting">Untuk kamu,</p>
+              <p class="letter-text" id="letterText"><span class="typing-cursor" id="typingCursor" aria-hidden="true"></span></p>
+              <p class="signature">dengan seluruh sayangku,<br /><span>aku</span></p>
+            </div>
+          </div>
+        </section>
+          </div>
+        </div>
+      </main>
+
+      <div class="slide-controls" aria-label="Navigasi slide">
+        <button class="slide-arrow" id="previousSlide" type="button" aria-label="Slide sebelumnya">←</button>
+        <div class="slide-progress" id="slideProgress" aria-label="Pilih slide"></div>
+        <span class="slide-count" id="slideCount">01 / 06</span>
+        <button class="slide-arrow slide-next" id="nextSlide" type="button" aria-label="Slide berikutnya">→</button>
+      </div>
+    </div>
+
+    <div class="surprise-cover" id="surpriseCover">
+      <div class="cover-card">
+        <p class="cover-number">UNTUK HARI SPESIALMU</p>
+        <span class="cover-stamp" aria-hidden="true">untukmu</span>
+        <p class="eyebrow">hari ini, semuanya tentang kamu</p>
+        <h2>Untuk kamu,<br /><span>yang paling aku sayang.</span></h2>
+        <p>Aku menyiapkan beberapa hal kecil<br />yang ingin kubagi sama kamu.</p>
+        <button class="button button-primary" id="coverOpen" type="button">Buka halamanmu <span aria-hidden="true">→</span></button>
+        <small>pakai suara untuk mendengarkan lagu kejutan</small>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <audio id="backgroundMusic" loop preload="none"></audio>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
