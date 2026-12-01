@@ -71,7 +71,7 @@
               <span class="story-doodle" aria-hidden="true">♡</span>
               <p class="card-kicker">awal yang manis</p>
               <h3>Semuanya berawal dari sini</h3>
-              <p>Ganti bagian ini dengan cerita bagaimana kalian pertama kali bertemu.</p>
+              <p>awalnya aku anggep kamu sebagai wanita lucuu yang punya banyak prestasi, dan banyak gelar itu, tapi makin kesini makin sayang bangett aku sama kamu, semenjak aku denger cerita kamu di masalalu kamu, akuu menjadi tertantang dan untuk usahain kamu segalanya buat kamu sayangg, entahh seberapa besar dan suramnya badai yang sudah kamu lewatin aku bangga sama kamu sayang</p>
               <span class="tape tape-pink" aria-hidden="true"></span>
             </article>
             <article class="story-card story-card-yellow">
@@ -79,7 +79,7 @@
               <span class="story-doodle" aria-hidden="true">✿</span>
               <p class="card-kicker">momen favorit</p>
               <h3>Hal kecil yang jadi istimewa</h3>
-              <p>Tulis satu kenangan lucu atau sederhana yang selalu bikin kamu tersenyum.</p>
+              <p>hal kecil seperti perberian aku yang masih kecil-kecilan tapi kamu selalu hargain pemberian aku ituu, kaya aku kalo jemput kamu muter muter tapi kamuu suka dan aku jugaa, terus kalo aku lagi cerita selalu kamu dengerin. timakasih yahh cudah nerima hal hal kecil dari akuu</p>
               <span class="tape tape-yellow" aria-hidden="true"></span>
             </article>
             <article class="story-card story-card-white">
@@ -87,7 +87,7 @@
               <span class="story-doodle" aria-hidden="true">✧</span>
               <p class="card-kicker">masih banyak nanti</p>
               <h3>Bab favoritku belum selesai</h3>
-              <p>Karena masih banyak tempat, cerita, dan tawa yang ingin kita bagi.</p>
+              <p>masih ada banyak tempat tempat yang belum kita kunjungin berdua, contohnya jalan jalan ke luarr daerah, ketempat tempat wisata dan wahana berdua, dan aku mau ngelakuin itu semau berdua bersama kamu. sehat terus yang wanita kesayangan akuu biar kita bisa lakuinnya sama samaa. okayyyy</p>
               <span class="tape tape-white" aria-hidden="true"></span>
             </article>
           </div>
@@ -96,20 +96,24 @@
         <section class="scrapbook-section section-wrap slide" id="scrapbook" data-title="Scrapbook kita" data-slide="2" aria-label="Scrapbook">
           <div class="slide-ornaments" aria-hidden="true"><span>✦</span><span>✿</span><span>♡</span></div>
           <div class="section-heading scrapbook-heading">
-            <p class="eyebrow">delapan momen untuk disimpan</p>
+            <p class="eyebrow">16 foto, 16 bingkai photobooth</p>
             <h2>Scrapbook <span>kita.</span></h2>
-            <p>Empat foto kamu, empat foto kita. Pilih satu bingkai untuk mulai mengisi album.</p>
+            <p>Satu foto landscape untuk setiap bingkai. Pilih gaya bingkainya, lalu abadikan momennya.</p>
           </div>
           <div class="scrapbook-layout">
             <div class="photo-studio">
               <div class="studio-topline">
                 <span class="studio-label">TANTANGAN FOTO</span>
-                <span class="studio-counter" id="photoCount">0 dari 8</span>
+                <span class="studio-counter" id="photoCount">0 dari 16</span>
               </div>
               <div class="pose-card">
-                <p class="card-kicker" id="poseCategory">FOTO KAMU · 1 DARI 4</p>
+                <p class="card-kicker" id="poseCategory">POSE 1 · FOTO 1 DARI 4</p>
                 <h3 id="poseText">Senyum paling lebar</h3>
-                <p class="pose-hint" id="poseHint">Satu foto manis khusus untuk kamu.</p>
+                <p class="pose-hint" id="poseHint">Setiap jepretan mendapat bingkainya sendiri.</p>
+              </div>
+              <div class="frame-picker-wrap">
+                <p class="field-label">Pilih gaya bingkai</p>
+                <div class="frame-picker" id="framePicker" role="group" aria-label="Pilih gaya bingkai foto"></div>
               </div>
               <div class="camera-stage" id="cameraStage">
                 <div class="camera-placeholder" id="cameraPlaceholder">
@@ -128,22 +132,40 @@
                 <label class="button button-quiet upload-button" for="photoUpload">Pilih foto</label>
                 <input id="photoUpload" type="file" accept="image/*" hidden />
               </div>
-              <p class="privacy-note">Foto hanya tersimpan di browser ini.</p>
+              <p class="privacy-note">Foto cloud bersifat publik. Jangan unggah foto yang ingin dijaga privat.</p>
+              <p class="photo-cloud-status" id="photoCloudNotice" aria-live="polite">Foto tersimpan di browser ini sampai Supabase dikonfigurasi.</p>
             </div>
             <div class="album-panel">
               <div class="album-title-row">
                 <div>
                   <p class="card-kicker">ALBUM KENANGAN</p>
-                  <h3>8 momen kita</h3>
+                  <h3 id="albumSheetTitle">16 bingkai foto</h3>
                 </div>
                 <span class="album-flower" aria-hidden="true">♡</span>
               </div>
-              <div class="album-group-heading"><span>01 — 04</span><span>kamu sendiri</span></div>
-              <div class="album-grid" id="soloAlbum"></div>
-              <div class="album-group-heading couple-heading"><span>05 — 08</span><span>kita berdua</span></div>
-              <div class="album-grid" id="coupleAlbum"></div>
-              <div class="album-empty-message" id="emptyAlbum">
-                Pilih salah satu bingkai untuk memulai.
+              <div class="book-sheet-nav" aria-label="Lembar album">
+                <button class="sheet-arrow" id="previousBookSheet" type="button" aria-label="Lembar sebelumnya" disabled>←</button>
+                <span id="bookSheetLabel">LEMBAR 1 / 2</span>
+                <button class="sheet-arrow" id="nextBookSheet" type="button" aria-label="Lembar berikutnya">→</button>
+              </div>
+              <div class="book-sheet" id="singlePhotoSheet">
+                <div class="album-group-heading"><span>16 BINGKAI</span><span>satu foto per bingkai</span></div>
+                <div class="album-grid booth-grid" id="boothAlbum"></div>
+                <div class="album-empty-message" id="emptyAlbum">
+                  Pilih bingkai untuk mulai mengisi scrapbook.
+                </div>
+              </div>
+              <div class="book-sheet photobooth-sheet" id="photoboothSheet" hidden>
+                <div class="album-group-heading"><span>PHOTObooth</span><span>satu strip · empat foto</span></div>
+                <div class="photobooth-sheet-heading">
+                  <h4>Empat momen dalam satu strip.</h4>
+                  <span class="studio-counter" id="photoboothShotCount">0 / 4</span>
+                </div>
+                <div class="photobooth-strip-preview" id="photoboothPreview" aria-label="Pratinjau strip photobooth"></div>
+                <div class="photobooth-sheet-actions">
+                  <button class="button button-outline" id="resetPhotobooth" type="button">Ulangi empat foto</button>
+                  <p class="privacy-note">Pilih gaya bingkai di sebelah kamera. Strip tersimpan di browser ini.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -218,10 +240,10 @@
           <div class="slide-ornaments" aria-hidden="true"><span>✦</span><span>♡</span><span>✿</span></div>
           <div class="letter-paper">
             <p class="eyebrow">sebelum kejutan ini selesai</p>
-            <h2>Surat kecil <span>dariku.</span></h2>
+            <h2>Surat kecil <span>dari aku.</span></h2>
             <button class="button button-primary" id="openLetter" type="button">Buka suratku <span aria-hidden="true">♡</span></button>
             <div class="letter-body" id="letterBody" hidden>
-              <p class="letter-greeting">Untuk kamu,</p>
+              <p class="letter-greeting">Untuk bebeeyy,</p>
               <p class="letter-text" id="letterText"><span class="typing-cursor" id="typingCursor" aria-hidden="true"></span></p>
               <p class="signature">dengan seluruh sayangku,<br /><span>aku</span></p>
             </div>

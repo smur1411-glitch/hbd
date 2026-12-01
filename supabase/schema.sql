@@ -28,3 +28,61 @@ create policy "public can submit wishes"
   on public.wishlists for insert
   to anon
   with check (true);
+
+create table if not exists public.scrapbook_assets (
+  id uuid primary key default gen_random_uuid(),
+  slot_id text not null
+    check (slot_id ~ '^(strip-[1-4]-shot-[1-4]|photobooth-shot-[1-4]|photobooth-strip)$'),
+  asset_kind text not null
+    check (asset_kind in ('photo', 'photobooth-shot', 'photobooth-strip', 'deleted')),
+  object_path text,
+  frame_style text not null default 'berry'
+    check (frame_style in ('berry', 'cloud', 'teddy', 'lemon', 'frog', 'jelly', 'cherry', 'ocean')),
+  caption text not null default '' check (char_length(caption) <= 80),
+  updated_at timestamptz not null default now(),
+  check (
+    (asset_kind = 'deleted' and object_path is null)
+    or (asset_kind <> 'deleted' and object_path like 'scrapbook/%')
+  )
+);
+
+alter table public.scrapbook_assets enable row level security;
+revoke all on public.scrapbook_assets from public, anon, authenticated;
+grant select, insert on public.scrapbook_assets to anon;
+
+drop policy if exists "public can read scrapbook assets" on public.scrapbook_assets;
+drop policy if exists "public can add scrapbook assets" on public.scrapbook_assets;
+drop policy if exists "public can update scrapbook assets" on public.scrapbook_assets;
+
+create policy "public can read scrapbook assets"
+  on public.scrapbook_assets for select
+  to anon
+  using (true);
+
+create policy "public can add scrapbook assets"
+  on public.scrapbook_assets for insert
+  to anon
+  with check (true);
+
+create index if not exists scrapbook_assets_slot_updated_idx
+  on public.scrapbook_assets (slot_id, updated_at desc);
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('birthday-photos', 'birthday-photos', true, 5242880, array['image/jpeg']::text[])
+on conflict (id) do update
+set public = excluded.public,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "public can upload birthday photos" on storage.objects;
+
+create policy "public can upload birthday photos"
+  on storage.objects for insert
+  to anon
+  with check (
+    bucket_id = 'birthday-photos'
+    and (storage.foldername(name))[1] = 'scrapbook'
+    and storage.extension(name) = 'jpg'
+  );
+
+notify pgrst, 'reload schema';
