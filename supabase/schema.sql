@@ -86,3 +86,16 @@ create policy "public can upload birthday photos"
   );
 
 notify pgrst, 'reload schema';
+
+alter table public.scrapbook_assets
+  add column if not exists taken_on date;
+
+update public.scrapbook_assets
+set taken_on = (updated_at at time zone 'Asia/Jakarta')::date
+where taken_on is null;
+
+alter table public.scrapbook_assets
+  alter column taken_on set default (now() at time zone 'Asia/Jakarta')::date,
+  alter column taken_on set not null;
+
+notify pgrst, 'reload schema';
