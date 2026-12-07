@@ -183,22 +183,17 @@ function makeCloudAsset(row) {
     remoteUrl,
     frameStyle: getFrameStyle(row.frame_style).id,
     caption: row.caption || "",
-    takenOn: row.taken_on,
     cloud: true,
   };
-}
-
-function todayJakarta() {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Jakarta" }).format(new Date());
 }
 
 async function getCloudAssets() {
   if (!supabase) return new Map();
   const { data, error } = await supabase
     .from("scrapbook_assets")
-    .select("slot_id, asset_kind, object_path, frame_style, caption, taken_on")
+    .select("slot_id, asset_kind, object_path, frame_style, caption")
     .order("updated_at", { ascending: false })
-    .limit(1000);
+    .limit(128);
   if (error) throw error;
   const latestAssets = new Map();
   (data || []).forEach((row) => {
@@ -215,13 +210,12 @@ async function saveCloudAssetMetadata(asset) {
     object_path: asset.kind === "deleted" ? null : asset.cloudPath,
     frame_style: getFrameStyle(asset.frameStyle).id,
     caption: (asset.caption || "").slice(0, 80),
-    taken_on: asset.takenOn || todayJakarta(),
     updated_at: new Date().toISOString(),
   });
   if (error) throw error;
 }
 
-async function uploadCloudAsset({ slotId, kind, image, frameStyle, caption = "", takenOn }) {
+async function uploadCloudAsset({ slotId, kind, image, frameStyle, caption = "" }) {
   if (!supabase) return null;
   const objectPath = `scrapbook/${slotId}/${crypto.randomUUID()}.jpg`;
   const { error: uploadError } = await supabase.storage.from(photoBucket).upload(objectPath, image, {
@@ -238,7 +232,6 @@ async function uploadCloudAsset({ slotId, kind, image, frameStyle, caption = "",
     remoteUrl: supabase.storage.from(photoBucket).getPublicUrl(objectPath).data.publicUrl,
     frameStyle: getFrameStyle(frameStyle).id,
     caption: caption.slice(0, 80),
-    takenOn: takenOn || todayJakarta(),
     cloud: true,
   };
   await saveCloudAssetMetadata(asset);
@@ -934,7 +927,6 @@ $("#resetPhotobooth").addEventListener("click", () => {
 
 async function savePhoto(blob) {
   try {
-    const takenOn = $("photoDate").value || todayjakarta();
     const strip = photoChallenges.find(({ id }) => id === currentStripId);
     const slotId = `${currentStripId}-shot-${currentShotIndex + 1}`;
     const database = await openPhotoDatabase();
@@ -949,7 +941,6 @@ async function savePhoto(blob) {
         landscape: true,
         frameStyle: currentFrameStyleId,
         caption: $("#photoCaption").value.trim(),
-        takenOn,
         createdAt: Date.now(),
       });
       transaction.oncomplete = resolve;
@@ -966,7 +957,6 @@ async function savePhoto(blob) {
           image: blob,
           frameStyle: currentFrameStyleId,
           caption: $("#photoCaption").value.trim(),
-          takenOn,
         });
         cloudSaved = true;
       } catch {
@@ -993,8 +983,7 @@ async function savePhoto(blob) {
       : supabase
         ? `Foto tersimpan di browser. Berikutnya: ${nextTitle}; cloud belum tersinkron.`
         : `Foto tersimpan di browser. Berikutnya: ${nextTitle}.`);
-  } catch (error) {
-    console.error("savePhoto gagal:", error);
+  } catch {
     showToast("Foto belum bisa disimpan. Coba lagi atau gunakan foto yang lebih kecil.");
   }
 }
@@ -1176,5 +1165,4 @@ slides.forEach((slide, index) => {
 showSlide(0, false);
 updateSelectedChallenge();
 void renderAlbum();
-$("#photoDate").value = todayJakarta();
 window.addEventListener("beforeunload", stopCamera);
