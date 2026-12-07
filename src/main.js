@@ -993,7 +993,8 @@ async function savePhoto(blob) {
       : supabase
         ? `Foto tersimpan di browser. Berikutnya: ${nextTitle}; cloud belum tersinkron.`
         : `Foto tersimpan di browser. Berikutnya: ${nextTitle}.`);
-  } catch {
+  } catch (error) {
+    console.error("savePhoto gagal:", error);
     showToast("Foto belum bisa disimpan. Coba lagi atau gunakan foto yang lebih kecil.");
   }
 }
