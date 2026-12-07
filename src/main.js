@@ -1175,4 +1175,5 @@ slides.forEach((slide, index) => {
 showSlide(0, false);
 updateSelectedChallenge();
 void renderAlbum();
+$("#photoDate").value = todayJakarta();
 window.addEventListener("beforeunload", stopCamera);
